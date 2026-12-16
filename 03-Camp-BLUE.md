@@ -85,4 +85,37 @@ A valid HMAC can help verify message integrity and authenticity.
 
 The important lesson in this stage is that database access controls and cryptographic signature checks serve different purposes.
 
-- SQL injection can undermine database
+- SQL injection can undermine database query integrity.
+- Weak authorization can expose restricted application data.
+- Improper signature verification can allow modified data to be trusted.
+
+Each weakness must be investigated separately.
+
+## 7. Flag
+
+```text
+Add your verified Camp BLUE flag here.
+```
+
+## 8. Evidence and Screenshots
+
+Add screenshots showing:
+
+- The Camp BLUE application.
+- Relevant HTTP requests and responses.
+- SQL injection investigation.
+- Bulletin signature analysis.
+- Verified flag result.
+
+## 9. Key Learning Points
+
+- Web application enumeration.
+- SQL injection fundamentals.
+- Database query security.
+- HMAC-SHA256.
+- Digital signature verification.
+- Authentication versus authorization.
+
+## 10. Conclusion
+
+Camp BLUE demonstrates why secure database queries, strong access controls, and correct cryptographic verification are important in web application security.
