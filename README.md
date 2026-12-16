@@ -1,4 +1,4 @@
-# TryHackMe SQ7: Peak 404 — Learning Notes
+# TryHackMe SQ7: Peak 404 - Summit Not Found
 
 ![TryHackMe](https://img.shields.io/badge/Platform-TryHackMe-red)
 ![Event](https://img.shields.io/badge/Event-Advent%20of%20Cyber%202026-blue)
