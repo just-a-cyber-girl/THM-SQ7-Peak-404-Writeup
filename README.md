@@ -38,11 +38,6 @@ It documents the cybersecurity concepts, investigation process, and lessons expl
 6. Summit
 7. Final Flag and Lessons Learned
 
-## Credits
-
-This is an independent learning project. The original research reference is by **KyrilosKamal**.
-
-Original reference: https://github.com/KyrilosKamal
 
 ## Author
 
