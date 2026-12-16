@@ -2,17 +2,17 @@
 
 ## 1. Introduction
 
-Camp BLUE is an important stage of TryHackMe SQ7: Peak 404. This stage introduces web application security, SQL injection, and cryptographic signature verification.
+Camp BLUE is an important stage of TryHackMe Advent of Cyber 2026 Side Quest: Peak 404.
 
-The objective is to investigate the Camp BLUE application, understand how its bulletin system works, and identify weaknesses in the application's access controls.
+This stage focuses on web application security, SQL injection, and cryptographic signature verification.
+
+The objective is to investigate the Camp BLUE application, understand its bulletin system, and explore weaknesses in its access-control mechanisms.
 
 ## 2. Service Enumeration
 
-The Camp BLUE web application is available on port `9200`.
+The Camp BLUE web application runs on port `9200`.
 
-Start by identifying the available HTTP endpoints and application functionality.
-
-Example:
+We can begin by checking the HTTP service:
 
 ```bash
 curl -i http://TARGET_IP:9200/
@@ -20,46 +20,46 @@ curl -i http://TARGET_IP:9200/
 
 The `-i` option displays HTTP response headers along with the response body.
 
-Inspect the application pages and identify parameters that may interact with the backend database.
+During enumeration, inspect the available pages, application functionality, and request parameters.
 
 ## 3. Understanding SQL Injection
 
-SQL Injection occurs when an application inserts untrusted user input into a database query without properly validating or parameterizing it.
+SQL Injection is a web application vulnerability that occurs when user-controlled input is inserted into a database query without proper validation or parameterization.
 
-An attacker may manipulate the query's logic by supplying specially crafted input.
+An attacker may manipulate the original SQL query and change how the database processes it.
 
-Common warning signs include:
+Common signs of SQL injection include:
 
 - Unexpected database errors.
-- Changes in application responses.
-- Inconsistent authentication behavior.
-- Database information appearing in responses.
+- Unusual application responses.
+- Changes in query behavior.
+- Unauthorized access to database information.
 
-Only test injection points within the authorized TryHackMe environment.
+The Camp BLUE investigation demonstrates why applications should use parameterized SQL queries instead of directly inserting user input into database statements.
 
-## 4. Investigating the Bulletin System
+## 4. Investigating the Signed Bulletin
 
-The Camp BLUE application includes a signed bulletin feature.
+The Camp BLUE application includes a signed bulletin mechanism.
 
-A signed bulletin uses cryptographic information to help verify that its contents have not been modified.
+A signed bulletin uses cryptographic verification to establish whether information has been modified.
 
-During the investigation, examine:
+During the investigation, the important areas include:
 
-- Bulletin identifiers.
-- Request parameters.
+- Bulletin information.
+- Application request parameters.
 - Server responses.
-- Signature-related metadata.
-- Access-control behavior.
+- Signature metadata.
+- Access-control restrictions.
 
-Record the exact requests and responses observed in the challenge.
+The signature mechanism is an important part of understanding the security design of the application.
 
-## 5. HMAC and Signature Verification
+## 5. HMAC and Cryptographic Verification
 
 HMAC stands for Hash-based Message Authentication Code.
 
-It combines a secret key with a message and a cryptographic hash function to produce an authentication code.
+It uses a secret key and a cryptographic hash function to generate an authentication code.
 
-A simplified Python example using SHA-256 is:
+For example, Python can generate an HMAC-SHA256 digest:
 
 ```python
 import hmac
@@ -77,45 +77,27 @@ signature = hmac.new(
 print(signature)
 ```
 
-The output depends on the exact secret, message, and encoding used by the application.
+The resulting digest depends on the exact secret and message.
 
-A valid HMAC can help verify message integrity and authenticity.
+HMAC is commonly used to verify message integrity and authenticity.
 
-## 6. Understanding the Security Weakness
+## 6. Security Findings
 
-The important lesson in this stage is that database access controls and cryptographic signature checks serve different purposes.
+This stage highlights several important web application security concepts:
 
-- SQL injection can undermine database query integrity.
-- Weak authorization can expose restricted application data.
-- Improper signature verification can allow modified data to be trusted.
+- SQL injection can compromise database query integrity.
+- Weak authorization can expose restricted information.
+- Incorrect signature verification can allow untrusted data to be accepted.
+- Cryptographic keys must be protected.
 
-Each weakness must be investigated separately.
+Database security and cryptographic verification are separate security requirements, and both must be implemented correctly.
 
-## 7. Flag
+## 7. Camp BLUE Flag
+
+The Camp BLUE checkpoint flag is:
 
 ```text
-Add your verified Camp BLUE flag here.
+THM{peak404_camp_blue_3485b9722120}
 ```
 
-## 8. Evidence and Screenshots
-
-Add screenshots showing:
-
-- The Camp BLUE application.
-- Relevant HTTP requests and responses.
-- SQL injection investigation.
-- Bulletin signature analysis.
-- Verified flag result.
-
-## 9. Key Learning Points
-
-- Web application enumeration.
-- SQL injection fundamentals.
-- Database query security.
-- HMAC-SHA256.
-- Digital signature verification.
-- Authentication versus authorization.
-
-## 10. Conclusion
-
-Camp BLUE demonstrates why secure database queries, strong access controls, and correct cryptographic verification are important in web application security.
+## 8
