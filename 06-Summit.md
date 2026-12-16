@@ -1,33 +1,79 @@
-# 06 — Summit
+# 06 — Summit: Keylock Vulnerability
 
-## Overview
+## 1. Introduction
 
-This section documents my investigation of the Summit stage in TryHackMe SQ7: Peak 404.
+The Summit is the final technical stage of TryHackMe Advent of Cyber 2026 Side Quest: Peak 404.
 
-## Objectives
+This stage focuses on the keylock mechanism and memory-management vulnerabilities.
 
-- Investigate the final challenge environment.
-- Explore the keylock mechanism.
-- Understand the security vulnerability involved.
+The investigation introduces the importance of secure programming, memory safety, and process synchronization.
 
-## Enumeration
+## 2. Objectives
 
-*Add your verified commands and observations here.*
+- Investigate the Summit environment.
+- Understand the keylock service.
+- Examine memory-management weaknesses.
+- Learn about Use-After-Free vulnerabilities.
+- Obtain the final checkpoint flag.
 
-## Investigation
+## 3. Understanding the Keylock Service
 
-*Document your steps and results here.*
+The challenge includes a keylock mechanism that controls access to the final stage.
 
-## Findings
+When investigating a service, useful information includes:
 
-*Add confirmed findings and screenshots here.*
+- Service availability.
+- Listening ports.
+- Request and response behavior.
+- Authentication requirements.
+- Error messages.
 
-## Flag
+A service can be checked with:
 
-```text id="q4j5mz"
-Add your verified flag here.
+```bash
+ss -lntp
 ```
 
-## Lessons Learned
+This displays listening TCP sockets and associated process information where permissions allow.
 
-*Explain what you learned during this stage.*
+## 4. Understanding Use-After-Free (UAF)
+
+A Use-After-Free vulnerability occurs when a program continues using a memory location after the memory has already been released.
+
+This can result in:
+
+- Unexpected program behavior.
+- Memory corruption.
+- Crashes.
+- Potential security compromise.
+
+## 5. Memory Management and Race Conditions
+
+Memory-management bugs can become more complicated when multiple operations happen close together.
+
+If memory is released and reused unexpectedly, a program may operate on an object that is no longer valid.
+
+Secure programming practices include:
+
+- Correct memory ownership.
+- Safe allocation and deallocation.
+- Pointer validation.
+- Proper synchronization.
+- Avoiding unsafe concurrent operations.
+
+## 6. Final Investigation
+
+The Summit investigation brings together concepts from earlier stages, including:
+
+- Network services.
+- Authentication.
+- Access controls.
+- Linux security.
+- Memory safety.
+
+Document the exact keylock requests, responses, and verification steps from the active challenge environment.
+
+## 7. Summit Checkpoint Flag
+
+```text
+TH
