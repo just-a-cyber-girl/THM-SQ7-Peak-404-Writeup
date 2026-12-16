@@ -1,33 +1,76 @@
-# 04 — High Camp BLUE
+# 04 — High Camp BLUE: Privilege Escalation
 
-## Overview
+## 1. Introduction
 
-This section documents my investigation of High Camp BLUE in TryHackMe SQ7: Peak 404.
+High Camp BLUE is the next stage of TryHackMe Advent of Cyber 2026 Side Quest: Peak 404.
 
-## Objectives
+This stage focuses on Linux privilege escalation and understanding how weaknesses in privileged programs can affect system security.
 
-- Explore the High Camp BLUE environment.
-- Investigate privilege escalation opportunities.
-- Understand the security weaknesses involved.
+## 2. Objectives
 
-## Enumeration
+- Investigate the High Camp BLUE environment.
+- Explore the available Linux services.
+- Identify privilege escalation opportunities.
+- Understand insecure program behavior.
+- Obtain the engineer checkpoint flag.
 
-*Add your verified commands and observations here.*
+## 3. Environment Enumeration
 
-## Investigation
+The challenge provides an SSH service on port `2202`.
 
-*Document the steps you personally performed and their results.*
-
-## Findings
-
-*Add confirmed findings and screenshots here.*
-
-## Flag
+The engineer account is:
 
 ```text
-Add your verified flag here.
+elf-blue
 ```
 
-## Lessons Learned
+The service can be investigated using SSH:
 
-*Explain what you learned during this stage.*04-High-Camp-BLUE.md
+```bash
+ssh -p 2202 elf-blue@TARGET_IP
+```
+
+Replace `TARGET_IP` with the active challenge machine address.
+
+## 4. Linux Enumeration
+
+After obtaining authorized access, inspect the current user and system information.
+
+```bash
+whoami
+id
+hostname
+pwd
+```
+
+These commands help identify:
+
+- Current username.
+- User and group memberships.
+- Hostname.
+- Current working directory.
+
+Additional system information can be collected using:
+
+```bash
+uname -a
+```
+
+## 5. Investigating Privileged Programs
+
+Linux privilege escalation investigations often involve checking programs that execute with elevated permissions.
+
+Important areas to inspect include:
+
+- SUID executables.
+- File permissions.
+- Scheduled tasks.
+- Running processes.
+- Writable scripts and directories.
+- Programs that process untrusted input.
+
+A general SUID enumeration command is:
+
+```bash
+find / -perm -4000
+
