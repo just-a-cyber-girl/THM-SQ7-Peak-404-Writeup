@@ -1,33 +1,88 @@
-# 03 — Camp BLUE
+# 03 — Camp BLUE: SQL Injection and Signed Bulletin
 
-## Overview
+## 1. Introduction
 
-This section documents my investigation of the Camp BLUE environment in TryHackMe SQ7: Peak 404.
+Camp BLUE is an important stage of TryHackMe SQ7: Peak 404. This stage introduces web application security, SQL injection, and cryptographic signature verification.
 
-## Objectives
+The objective is to investigate the Camp BLUE application, understand how its bulletin system works, and identify weaknesses in the application's access controls.
 
-- Explore the Camp BLUE environment.
-- Investigate the available web application.
-- Understand the security mechanisms involved.
+## 2. Service Enumeration
 
-## Enumeration
+The Camp BLUE web application is available on port `9200`.
 
-*Add your verified commands and observations here.*
+Start by identifying the available HTTP endpoints and application functionality.
 
-## Investigation
+Example:
 
-*Document your steps and results here.*
-
-## Findings
-
-*Add confirmed findings and screenshots here.*
-
-## Flag
-
-```text
-Add your verified flag here.
+```bash
+curl -i http://TARGET_IP:9200/
 ```
 
-## Lessons Learned
+The `-i` option displays HTTP response headers along with the response body.
 
-*Explain what you learned during this stage.*
+Inspect the application pages and identify parameters that may interact with the backend database.
+
+## 3. Understanding SQL Injection
+
+SQL Injection occurs when an application inserts untrusted user input into a database query without properly validating or parameterizing it.
+
+An attacker may manipulate the query's logic by supplying specially crafted input.
+
+Common warning signs include:
+
+- Unexpected database errors.
+- Changes in application responses.
+- Inconsistent authentication behavior.
+- Database information appearing in responses.
+
+Only test injection points within the authorized TryHackMe environment.
+
+## 4. Investigating the Bulletin System
+
+The Camp BLUE application includes a signed bulletin feature.
+
+A signed bulletin uses cryptographic information to help verify that its contents have not been modified.
+
+During the investigation, examine:
+
+- Bulletin identifiers.
+- Request parameters.
+- Server responses.
+- Signature-related metadata.
+- Access-control behavior.
+
+Record the exact requests and responses observed in the challenge.
+
+## 5. HMAC and Signature Verification
+
+HMAC stands for Hash-based Message Authentication Code.
+
+It combines a secret key with a message and a cryptographic hash function to produce an authentication code.
+
+A simplified Python example using SHA-256 is:
+
+```python
+import hmac
+import hashlib
+
+secret = "YOUR_SECRET"
+message = "YOUR_MESSAGE"
+
+signature = hmac.new(
+    secret.encode(),
+    message.encode(),
+    hashlib.sha256
+).hexdigest()
+
+print(signature)
+```
+
+The output depends on the exact secret, message, and encoding used by the application.
+
+A valid HMAC can help verify message integrity and authenticity.
+
+## 6. Understanding the Security Weakness
+
+The important lesson in this stage is that database access controls and cryptographic signature checks serve different purposes.
+
+- SQL injection can undermine database
